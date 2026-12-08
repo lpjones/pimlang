@@ -133,5 +133,12 @@ Stmt: Stmt = {
     "if" "(" <c:Expr> ")" <t:Block> <f:("else" <Block>)?>
         => Stmt::If(*c, t, f.unwrap_or_default()),
     "print" "(" <e:Expr> ")" ";" => Stmt::Output(*e),
+    "read_graph" "(" <path:GraphPath> ","
+    "&" <offsets:Id> "," "&" <edges:Id> ","
+    "&" <num_verts:Id> "," "&" <num_edges:Id> ")" ";"
+    => Stmt::ReadGraph { path, offsets, edges, num_verts, num_edges },
     
 };
+
+GraphPath: String =
+    <s:r#""[a-zA-Z0-9_./-]+""#> => s[1..s.len() - 1].to_string();

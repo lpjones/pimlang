@@ -74,6 +74,13 @@ pub enum Stmt {
     If(Expr, Vec<Stmt>, Vec<Stmt>),
     While(Expr, Vec<Stmt>),
     Output(Expr),
+    ReadGraph {
+        path: String,
+        offsets: String,
+        edges: String,
+        num_verts: String,
+        num_edges: String,
+    },
 }
 
 pub type Program = Vec<Stmt>;
