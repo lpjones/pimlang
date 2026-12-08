@@ -8,7 +8,7 @@ int num_vertices = 5;
 // adj_matrix[3] = malloc(5 * sizeof(int));
 // adj_matrix[4] = malloc(5 * sizeof(int));
 
-int *adj_matrix[25] = {0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0};
+int *adj_matrix[25] = {0,1,1,0,0, 1,0,1,1,0, 1,0,0,1,1, 1,0,0,0,1, 0,0,0,0,0};
 
 int pagerank[5] = {0,0,0,0,0};
 int next_pagerank[5] = {0,0,0,0,0};
@@ -34,7 +34,7 @@ while(first_loop_flag || (count < max_iteration && diff > e)) {
         float delta = 0.85 * pagerank[i] / out_degree[i];
         int j = 0;
         while (j < num_vertices) {
-            if (adj_matrix[i][j] == 1) {
+            if (adj_matrix[i * 5 + j] == 1) {
                 next_pagerank[j] = delta + next_pagerank[j];
             }
             j = j + 1;
@@ -51,3 +51,8 @@ while(first_loop_flag || (count < max_iteration && diff > e)) {
     count = count + 1;
 }
 
+print(adj_matrix[0]);
+print(adj_matrix[1]);
+print(adj_matrix[2]);
+print(adj_matrix[3]);
+print(adj_matrix[4]);
