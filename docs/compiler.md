@@ -1,4 +1,5 @@
-Example commands for compiler use:
+Example commands for compiler use. These should be run from the base directory of the project.
+
 
 ```bash
     # 1. compile: writes emulated_setup/pagerank.c and pagerank.out
