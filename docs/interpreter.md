@@ -1,4 +1,4 @@
-Example commands for interpreter use:
+Example commands for interpreter use. These should be run from the base directory of the project.
 
 ```bash
     echo 1 | cargo run -p interpreter -- tests/helloworld.pim
