@@ -10,11 +10,7 @@ name = "pimlang_parser"
 path = "parser/parser.rs"
 
 [workspace]
-members = [
-    "compiler/main.rs",
-    "compiler/compiler.rs",
-    "parser/parser.rs",
-]
+members = ["interpreter"]
 
 [dependencies]
 lalrpop-util = { version = "0.23.2", features = ["lexer", "unicode"] }

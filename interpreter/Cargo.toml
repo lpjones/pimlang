@@ -8,3 +8,6 @@ edition = "2024"
 [lib]
 name = "interpreter"
 path = "src/interpreter.rs"
+
+[dependencies]
+pimlang = { path = ".." }
